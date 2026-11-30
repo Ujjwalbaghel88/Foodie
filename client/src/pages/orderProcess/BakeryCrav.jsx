@@ -17,6 +17,7 @@ const bakeryItems = [
   { id: "bakery-popcorn", name: "Movie Popcorn", description: "Buttery caramel popcorn bucket", price: 129, emoji: "🍿", search: "popcorn" },
 ];
 
+
 const BakeryCrav = () => {
   const navigate = useNavigate();
   const { isLogin } = useAuth();
