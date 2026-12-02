@@ -305,6 +305,12 @@ select {
   --surface-primary: #fff8f1;
   --surface-secondary: #f5ede5;
   --surface-border: #e7d9c9;
+  --surface-elevated: #ffffff;
+  --surface-accent: #fff7ed;
+  --surface-media: #fff1e6;
+  --text-primary: #2d1b10;
+  --text-secondary: #6b7280;
+  --text-accent: #9a3412;
   --muted-foreground: #6b7280;
   /* Primary */
   --color-primary: #c2410c;
@@ -352,6 +358,12 @@ select {
   --surface-primary: #1f2937;
   --surface-secondary: #273449;
   --surface-border: #475569;
+  --surface-elevated: #1f2937;
+  --surface-accent: #3b3026;
+  --surface-media: #273449;
+  --text-primary: #f3f4f6;
+  --text-secondary: #cbd5e1;
+  --text-accent: #fdba74;
   --muted-foreground: #cbd5e1;
   --color-neutral: #e2e8f0;
   --color-base-100: #1f2937;
@@ -595,6 +607,20 @@ input[type="password"]::-ms-reveal {
 }
 .app-dark .bg-orange-100 {
   background-color: #51351f !important;
+}
+.app-dark .text-slate-900,
+.app-dark .text-slate-800,
+.app-dark .text-slate-700,
+.app-dark .text-gray-900,
+.app-dark .text-gray-800,
+.app-dark .text-gray-700 {
+  color: var(--text-primary) !important;
+}
+.app-dark .text-slate-600,
+.app-dark .text-slate-500,
+.app-dark .text-gray-600,
+.app-dark .text-gray-500 {
+  color: var(--text-secondary) !important;
 }
 .app-dark .text-orange-700,
 .app-dark .text-orange-600,
