@@ -234,7 +234,7 @@ const RestaurantMenu = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24">
         {/* Menu Items Section */}
         <div>
-          <h2 className="text-2xl font-bold text-(--color-base-content) mb-6">
+          <h2 className="text-2xl font-bold text-(--color-content) mb-6">
             {requestedDish ? `${requestedDish} options` : "Menu"}
           </h2>
           {requestedDish && menuItems.length === 0 && (
@@ -294,7 +294,7 @@ const RestaurantMenu = () => {
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-start gap-2 mb-2">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="font-bold text-(--color-base-content) text-lg">
+                          <h3 className="font-bold text-(--color-content) text-lg">
                             {item.itemName}
                           </h3>
                           <span className="text-xs bg-(--color-secondary) text-(--color-secondary-content) px-3 py-1 rounded-lg font-semibold">
@@ -328,7 +328,7 @@ const RestaurantMenu = () => {
                             >
                               <MdRemove size={18} />
                             </button>
-                            <span className="font-semibold text-(--color-base-content) w-6 text-center">
+                            <span className="font-semibold text-(--color-content) w-6 text-center">
                               {
                                 cart.find((c) => c.itemName === item.itemName)
                                   ?.quantity
@@ -390,7 +390,7 @@ const RestaurantMenu = () => {
                   <p className="text-xs text-(--color-base-content)">
                     Items in Cart
                   </p>
-                  <p className="font-semibold text-(--color-base-content)">
+                  <p className="font-semibold text-(--color-content)">
                     {cart.length} item{cart.length !== 1 ? "s" : ""}
                   </p>
                 </div>

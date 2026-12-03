@@ -76,7 +76,7 @@ const BakeryCrav = () => {
   };
 
   return (
-    <main className="min-h-screen bg-[var(--app-background)] px-4 py-8 text-[var(--app-foreground)] transition-colors duration-200 sm:px-6 lg:px-8 lg:py-12">
+    <main className="min-h-screen bg-[#fff7f1] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
       <div className="mx-auto max-w-7xl">
         <div className="rounded-[2rem] bg-gradient-to-r from-[#3b160d] via-[#8f2f13] to-orange-600 p-6 text-white shadow-xl sm:p-10">
           <p className="text-xs font-black uppercase tracking-[0.25em] text-orange-200">Special restaurant menu</p>
@@ -89,12 +89,12 @@ const BakeryCrav = () => {
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visibleItems.map((item) => {
             const quantity = cart.find((cartItem) => cartItem.id === item.id)?.quantity || 0;
-            return <article key={item.id} className="overflow-hidden rounded-[2rem] border border-[var(--surface-border)] bg-[var(--surface-primary)] shadow-[0_18px_45px_rgba(113,52,18,0.1)]">
-              <div className="relative grid h-64 place-items-center bg-[var(--surface-media)] transition-colors duration-200">
+            return <article key={item.id} className="overflow-hidden rounded-[2rem] border border-orange-100 bg-white shadow-[0_18px_45px_rgba(113,52,18,0.1)]">
+              <div className="relative grid h-64 place-items-center bg-gradient-to-br from-orange-50 via-pink-50 to-amber-100">
                 {item.model ? <model-viewer src={`${assetBase}${item.model}`} alt={item.name} camera-controls disable-zoom disable-pan auto-rotate autoplay shadow-intensity="1.5" className="h-56 w-full" /> : <span className="cravings-emoji-rotate text-[8rem] drop-shadow-[0_18px_12px_rgba(113,52,18,0.2)]">{item.emoji}</span>}
                 <span className="absolute bottom-3 left-4 rounded-full bg-white/85 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-orange-700">3D dish</span>
               </div>
-              <div className="p-5"><div className="flex items-start justify-between gap-3"><div><h2 className="text-xl font-black text-[var(--text-primary)]">{item.name}</h2><p className="mt-1 text-sm text-[var(--text-secondary)]">{item.description}</p></div><b className="text-lg text-[var(--text-accent)]">₹{item.price}</b></div>{quantity ? <div className="mt-5 flex items-center justify-between rounded-2xl bg-[var(--surface-accent)] p-2"><span className="px-2 text-sm font-bold text-[var(--text-accent)]">In cart</span><div className="flex items-center gap-3"><button type="button" onClick={() => updateQuantity(item.id, -1)} className="grid h-9 w-9 place-items-center rounded-full bg-[var(--surface-elevated)] text-[var(--text-accent)] shadow"><MdRemove /></button><b>{quantity}</b><button type="button" onClick={() => updateQuantity(item.id, 1)} className="grid h-9 w-9 place-items-center rounded-full bg-orange-600 text-white shadow"><MdAdd /></button></div></div> : <button type="button" onClick={() => addToCart(item)} className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-orange-600 px-4 py-3 text-sm font-black text-white transition hover:bg-orange-700"><MdAdd /> Add to cart</button>}</div>
+              <div className="p-5"><div className="flex items-start justify-between gap-3"><div><h2 className="text-xl font-black text-slate-900">{item.name}</h2><p className="mt-1 text-sm text-slate-500">{item.description}</p></div><b className="text-lg text-orange-700">₹{item.price}</b></div>{quantity ? <div className="mt-5 flex items-center justify-between rounded-2xl bg-orange-50 p-2"><span className="px-2 text-sm font-bold text-orange-700">In cart</span><div className="flex items-center gap-3"><button type="button" onClick={() => updateQuantity(item.id, -1)} className="grid h-9 w-9 place-items-center rounded-full bg-white text-orange-700 shadow"><MdRemove /></button><b>{quantity}</b><button type="button" onClick={() => updateQuantity(item.id, 1)} className="grid h-9 w-9 place-items-center rounded-full bg-orange-600 text-white shadow"><MdAdd /></button></div></div> : <button type="button" onClick={() => addToCart(item)} className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-orange-600 px-4 py-3 text-sm font-black text-white transition hover:bg-orange-700"><MdAdd /> Add to cart</button>}</div>
             </article>;
           })}
         </div>
